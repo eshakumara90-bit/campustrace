@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusTrace — College Lost &amp; Found Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/static/samples/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#feed" class="brand" id="brandLink">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 6.5V12.5C4 17.4 7.4 21.8 12 23C16.6 21.8 20 17.4 20 12.5V6.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="11.5" cy="11.5" r="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M14 14L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="navCollegeName">CampusTrace</span>
+          <span class="brand-sub" id="navTagline">College Lost &amp; Found Hub</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-tab active" data-view="feed" id="navFeedBtn">Explore Feed</button>
+        <button class="nav-tab" data-view="dashboard" id="navDashboardBtn">
+          My Dashboard
+          <span class="nav-pill-count hidden" id="navDashBadge">0</span>
+        </button>
+        <button class="nav-tab hidden" data-view="admin" id="navAdminBtn">
+          Security Desk
+          <span class="nav-pill-count accent hidden" id="navAdminBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-lost btn-sm" id="quickLostBtn">+ Report Lost</button>
+        <button class="btn btn-found btn-sm" id="quickFoundBtn">+ Report Found</button>
+
+        <div class="notif-wrap hidden" id="notifWrap">
+          <button class="icon-btn" id="notifToggleBtn" aria-label="Notifications" title="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M18 8A6 6 0 1 0 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13.73 21A2 2 0 0 1 10.27 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="dot-badge hidden" id="notifDot">0</span>
+          </button>
+          <div class="notif-popover hidden" id="notifPopover">
+            <div class="notif-header">
+              <span>Notifications</span>
+              <button class="text-btn" id="markAllReadBtn">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notifList"></div>
+          </div>
+        </div>
+
+        <div id="authHeaderSlot">
+          <button class="btn btn-ghost btn-sm" id="openAuthBtn">Student Sign In</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <!-- VIEW 1: EXPLORE FEED -->
+    <section id="viewFeed" class="view-section">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span id="heroSecurityBanner">Student Union, Room 104 · 24/7 Campus Safety Desk</span>
+          </div>
+          <h1>Lost something on campus?<br/><span class="gradient-text">Let's get it back to you.</span></h1>
+          <p class="hero-desc">
+            Search verified lost &amp; found items across campus buildings, upload photos, and verify ownership safely with private security questions before meeting up.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" id="heroReportLostBtn">I Lost Something</button>
+            <button class="btn btn-secondary" id="heroReportFoundBtn">I Found Something</button>
+            <button class="btn btn-ghost" id="heroDeskInfoBtn">Security Desk Info</button>
+          </div>
+        </div>
+
+        <div class="hero-stats-grid" id="heroStatsGrid">
+          <div class="stat-tile lost">
+            <span class="stat-label">Active Lost</span>
+            <strong class="stat-value" id="statActiveLost">0</strong>
+            <span class="stat-hint">Students searching</span>
+          </div>
+          <div class="stat-tile found">
+            <span class="stat-label">Active Found</span>
+            <strong class="stat-value" id="statActiveFound">0</strong>
+            <span class="stat-hint">Ready to claim</span>
+          </div>
+          <div class="stat-tile resolved">
+            <span class="stat-label">Reunited</span>
+            <strong class="stat-value" id="statResolved">0</strong>
+            <span class="stat-hint">Returned to owners</span>
+          </div>
+          <div class="stat-tile claims">
+            <span class="stat-label">Open Claims</span>
+            <strong class="stat-value" id="statOpenClaims">0</strong>
+            <span class="stat-hint">Under verification</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Dock -->
+      <div class="filter-dock">
+        <div class="filter-top-row">
+          <div class="type-pills" role="tablist" aria-label="Filter item type">
+            <button class="type-pill active" data-type="all" data-status="open">All Open</button>
+            <button class="type-pill" data-type="lost" data-status="open">Lost</button>
+            <button class="type-pill" data-type="found" data-status="open">Found</button>
+            <button class="type-pill" data-type="all" data-status="resolved">Reunited</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="search" id="searchInput" placeholder="Search MacBook, Hydro Flask, keys, library, stickers..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="filter-controls-row">
+          <select id="categoryFilter" class="select-control" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+          </select>
+
+          <select id="buildingFilter" class="select-control" aria-label="Filter by campus building">
+            <option value="all">All Campus Buildings</option>
+          </select>
+
+          <select id="sortFilter" class="select-control" aria-label="Sort items">
+            <option value="newest">Newest First</option>
+            <option value="updated">Recently Updated</option>
+            <option value="oldest">Oldest First</option>
+          </select>
+
+          <label class="toggle-chip" for="heldDeskToggle">
+            <input type="checkbox" id="heldDeskToggle" />
+            <span>At Security Desk Only</span>
+          </label>
+
+          <button class="btn btn-ghost btn-sm hidden" id="clearFiltersBtn">Reset Filters</button>
+        </div>
+
+        <div class="building-chips" id="buildingQuickChips"></div>
+      </div>
+
+      <!-- Feed Header & Grid -->
+      <div class="feed-meta-bar">
+        <span id="feedResultsCount">Loading campus reports...</span>
+      </div>
+      <div class="items-grid" id="itemsGrid"></div>
+    </section>
+
+    <!-- VIEW 2: STUDENT DASHBOARD -->
+    <section id="viewDashboard" class="view-section hidden">
+      <div class="section-header">
+        <div>
+          <h2>My Campus Dashboard</h2>
+          <p class="muted" id="dashUserSubtitle">Manage your lost &amp; found posts, verification reviews, and claim updates.</p>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-primary btn-sm" id="dashNewPostBtn">+ New Report</button>
+        </div>
+      </div>
+
+      <div class="dash-kpi-row" id="dashKpiRow"></div>
+
+      <div class="subtabs" id="dashSubtabs">
+        <button class="subtab active" data-dashtab="incoming">Incoming Claims <span class="subtab-count" id="dashIncomingCount">0</span></button>
+        <button class="subtab" data-dashtab="posts">My Reports <span class="subtab-count" id="dashPostsCount">0</span></button>
+        <button class="subtab" data-dashtab="submitted">Claims I Submitted <span class="subtab-count" id="dashSubmittedCount">0</span></button>
+        <button class="subtab" data-dashtab="notifications">Activity Log</button>
+      </div>
+
+      <div id="dashTabContent" class="dash-content"></div>
+    </section>
+
+    <!-- VIEW 3: ADMIN / CAMPUS SECURITY DESK -->
+    <section id="viewAdmin" class="view-section hidden">
+      <div class="section-header">
+        <div>
+          <h2>Campus Security Desk</h2>
+          <p class="muted">Moderate reports, verify high-value claims, track building hotspots, and configure portal rules.</p>
+        </div>
+        <div class="section-actions">
+          <a class="btn btn-secondary btn-sm" href="/api/admin/export.csv" id="exportCsvBtn">Export CSV Log</a>
+          <button class="btn btn-ghost btn-sm" id="refreshAdminBtn">Refresh</button>
+        </div>
+      </div>
+
+      <div class="dash-kpi-row" id="adminKpiRow"></div>
+
+      <div class="analytics-grid" id="adminAnalyticsGrid"></div>
+
+      <div class="subtabs" id="adminSubtabs">
+        <button class="subtab active" data-admintab="claims">Claims &amp; Moderation <span class="subtab-count" id="adminClaimsCount">0</span></button>
+        <button class="subtab" data-admintab="items">All Items <span class="subtab-count" id="adminItemsCount">0</span></button>
+        <button class="subtab" data-admintab="users">Students &amp; Staff <span class="subtab-count" id="adminUsersCount">0</span></button>
+        <button class="subtab" data-admintab="settings">Portal Settings</button>
+      </div>
+
+      <div id="adminTabContent" class="dash-content"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerCollegeName">CampusTrace University</strong>
+        <span class="muted"> · <span id="footerDeskInfo">Student Union, Room 104</span> · <span id="footerDeskPhone">(555) 014-8800</span></span>
+      </div>
+      <div class="muted">Safe verification before handoff · Built for students &amp; Campus Security</div>
+    </div>
+  </footer>
+
+  <!-- MODAL BACKDROP -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/state.js"></script>
+  <script src="/static/js/components.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

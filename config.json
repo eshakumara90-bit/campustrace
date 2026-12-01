@@ -1,0 +1,33 @@
+{
+  "college_name": "CampusTrace University",
+  "college_short_name": "CampusTrace",
+  "tagline": "Official College Lost & Found Hub",
+  "security_desk_location": "Student Union, Room 104 (24/7 Campus Safety Desk)",
+  "security_desk_phone": "(555) 014-8800",
+  "allowed_email_domains": [".edu", ".ac.in", ".edu.au", "campus.edu"],
+  "enforce_college_email": true,
+  "require_admin_approval": false,
+  "max_upload_mb": 5,
+  "buildings": [
+    "Main Library",
+    "Student Union",
+    "Engineering Hall",
+    "Science Center",
+    "Dining Commons",
+    "Athletic Complex",
+    "North Residence Hall",
+    "Arts & Humanities",
+    "Campus Security Desk",
+    "Other Campus Area"
+  ],
+  "categories": [
+    "Electronics",
+    "ID & Cards",
+    "Keys",
+    "Bags & Wallets",
+    "Books & Study",
+    "Apparel",
+    "Accessories",
+    "Other"
+  ]
+}
